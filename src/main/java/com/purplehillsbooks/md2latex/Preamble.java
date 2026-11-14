@@ -84,9 +84,9 @@ public final class Preamble {
         w.write("% ===== This is the COPYRIGHT page =====\n");
         w.write("{\nCopyright \\copyright   ");
         w.write(LatexEscaper.text(manifest.date()));
-        w.write(
-                """
-    \n\\newline
+        w.write("""
+    
+    \\newline
 
     \\noindent
     All rights reserved.\\\\
@@ -98,12 +98,16 @@ public final class Preamble {
     \\textbf{Purple Hills Books}\\\\
     San Jose, California, USA\\\\
     http://purplehillsbooks.com/
+        """);
+    
+    w.write("\n\\vspace{0.25in}");
+    w.write("\n\\noindent");
+    w.write("\n\\texttt{ISBN: ");
+    w.write(LatexEscaper.text(manifest.isbn()));
+    w.write("}");
 
-
-    \\vspace{0.25in}
-    \\noindent
-    \\texttt{ISBN:TBD}
-
+        w.write("""
+    \n\n
     \\vspace{0.75in}
     \\noindent
     See the author's blog at:\\\\

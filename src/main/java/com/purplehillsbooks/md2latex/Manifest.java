@@ -17,6 +17,7 @@ public record Manifest(
         String subtitle,
         String author,
         String date,
+        String isbn,
         List<String> dedication,
         Latex latex,
         Docusaurus docusaurus,

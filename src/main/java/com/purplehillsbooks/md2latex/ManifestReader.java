@@ -32,6 +32,7 @@ public final class ManifestReader {
                     "author",
                     "dedication",
                     "date",
+                    "isbn",
                     "latex",
                     "output",
                     "docusaurus",
@@ -160,6 +161,7 @@ public final class ManifestReader {
             String author = topMap.optionalString("author", null);
             List<String> dedication = topMap.optionalStringList("dedication");
             String date = topMap.optionalString("date", null);
+            String isbn = topMap.optionalString("isbn", "UNKNOWN");
 
             if (topMap.has("latex") && topMap.has("output")) {
                 throw CommonException.newBasic(
@@ -201,6 +203,7 @@ public final class ManifestReader {
                     subtitle,
                     author,
                     date,
+                    isbn,
                     dedication,
                     latex,
                     docusaurus,
