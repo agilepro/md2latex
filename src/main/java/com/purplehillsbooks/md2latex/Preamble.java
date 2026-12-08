@@ -78,7 +78,14 @@ public final class Preamble {
         w.write("\\begin{document}\n\n");
         w.write("\\frontmatter\n\n");
         w.write("% ===== This is the TITLE page =====\n");
-        w.write("\\maketitle\n\n");
+
+        w.write("\\centering\n");
+        w.write("\\vspace*{3cm}\n");
+        w.write("{\\Huge\\bfseries " + LatexEscaper.text(manifest.title()) + "\\par}\n");
+        w.write("{\\Large " + LatexEscaper.text(manifest.subtitle()) + "\\par}\n");
+        w.write("\\vspace{1.5cm}\n");
+        w.write("{\\Large " + LatexEscaper.text(manifest.author()) + "\\par}\n");
+        w.write("{\\large " + LatexEscaper.text(manifest.date()) + "\\par}\n\n");
 
         w.write("\\clearpage\n");
         w.write("% ===== This is the COPYRIGHT page =====\n");
